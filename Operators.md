@@ -4,7 +4,7 @@ For a list of built-in JSONLogic operators see https://jsonlogic.com/operations.
 
 # PBI Inspector operators
 
-[Documentation in progress]
+PBI Inspector adds additional operators beyond those provided by the JSONLogic library.
 
 ## count
 
