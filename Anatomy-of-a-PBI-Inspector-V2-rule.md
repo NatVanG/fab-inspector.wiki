@@ -1,0 +1,237 @@
+A PBI Inspector V2 rule is written in JSON. Multiple rules can be defined as a rules array as follows: 
+
+```json
+{
+   "rules": [ ... ]
+}
+``` 
+
+Each rule object has the following properties:
+
+```json
+{
+    "id": "A unique identifier of your choice for the rule",
+    "name": "A name that is shown in HTML results with wireframe images.",
+    "description": "Details to help you and others understand what this rule does",
+    "disabled": true|false(default),
+    "part": "Optional. One of Report|ReportExtensions|Version|Pages|AllPages|Visuals|AllVisuals|Bookmarks|AllBookmarks. If the part specified is an array with multiple items (such as "Pages"), the rule will iteratively apply to each array item."
+    "test": [...],
+    "patch": 
+    [
+    //optional patch logic to fix the issue
+    ]
+}
+```
+
+A test is defined as an array with three items as follows:
+```
+"test": [
+  { logic },
+  { data mapping },
+  { expected result }
+]
+```
+## logic
+
+PBI Inspector uses a JsonLogic implementation to allow for the expression of complex logic itself written in JSON format. In turns out to be ideally suited to the task of testing a Power BI report's JSON definition. See https://jsonlogic.com/ for more details.
+
+## data mapping (optional)
+
+The optional data mapping provides a way to define one or more named variable(s) as a literal value or a Json node returned by a Json pointer path expression, see https://docs.json-everything.net/pointer/basics/ for more details on syntax.  
+
+## expected result
+
+The logic part will return a value, this could be true, false, a string, a number or an array. The rule test returns true if it matches the expected result and false otherwise.
+
+For example (without the optional patch logic), the following rule checks that, for each Page, certain charts have both axes titles displayed. The rule returns the names of failing visuals in an array. In this example, no data mapping is specified.
+
+```json
+{
+      "id": "SHOW_AXES_TITLES",
+      "name": "Show visual axes titles",
+      "description": "Check that certain charts have both axes title showing, returns an array of visual names that fail the test.",
+      "part": "Pages",
+      "disabled": false,
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "visual.visualType"
+                        },
+                        [
+                          "lineChart",
+                          "barChart",
+                          "columnChart",
+                          "clusteredBarChart",
+                          "stackedBarChart"
+                        ]
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "==": [
+                            {
+                              "var": "visual.objects.categoryAxis.0.properties.showAxisTitle.expr.Literal.Value"
+                            },
+                            "false"
+                          ]
+                        },
+                        {
+                          "==": [
+                            {
+                              "var": "visual.objects.valueAxis.0.properties.showAxisTitle.expr.Literal.Value"
+                            },
+                            "false"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {
+        },
+        []
+      ]
+    }
+ ```
+
+Optionally a rule can now also define a *patch* to fix items (e.g. visuals) failing the test. For example a patch for the test above is as follows. The patch iterates through the failing visual names returned and fixes the "Visuals" part of the report definition by setting the "showAxisTitle" property to "true" for both the category and value axes:
+
+```json
+"patch": [
+        "Visuals",
+        [
+          {
+            "op": "replace",
+            "path": "/visual/objects/categoryAxis/0/properties/showAxisTitle/expr/Literal/Value",
+            "value": "true"
+          },
+          {
+            "op": "replace",
+            "path": "/visual/objects/valueAxis/0/properties/showAxisTitle/expr/Literal/Value",
+            "value": "true"
+          }
+        ]
+      ]
+```
+
+A patch definition has the following structure:
+
+```json
+"patch": [
+        "One of Report|Pages|AllPages|Visuals|AllVisuals|Bookmarks|AllBookmarks",
+        [patch logic operator array]
+      ]
+```
+
+The patch logic operator array is defined as per the JSON Patch specification at https://tools.ietf.org/html/rfc6902. PBI Inspector uses the .NET implementation of JSON Patch, for see https://docs.json-everything.net/patch/basics/.
+
+Therefore the full rule example including the patch is as follows:
+
+```json
+    {
+      "id": "SHOW_AXES_TITLES",
+      "name": "Show visual axes titles",
+      "description": "Check that certain charts have both axes title showing.",
+      "part": "Pages",
+      "disabled": true,
+      "applyPatch": true,
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "visual.visualType"
+                        },
+                        [
+                          "lineChart",
+                          "barChart",
+                          "columnChart",
+                          "clusteredBarChart",
+                          "stackedBarChart"
+                        ]
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "==": [
+                            {
+                              "var": "visual.objects.categoryAxis.0.properties.showAxisTitle.expr.Literal.Value"
+                            },
+                            "false"
+                          ]
+                        },
+                        {
+                          "==": [
+                            {
+                              "var": "visual.objects.valueAxis.0.properties.showAxisTitle.expr.Literal.Value"
+                            },
+                            "false"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {
+        },
+        []
+      ],
+      "patch": [
+        "Visuals",
+        [
+          {
+            "op": "replace",
+            "path": "/visual/objects/categoryAxis/0/properties/showAxisTitle/expr/Literal/Value",
+            "value": "true"
+          },
+          {
+            "op": "replace",
+            "path": "/visual/objects/valueAxis/0/properties/showAxisTitle/expr/Literal/Value",
+            "value": "true"
+          }
+        ]
+      ]
+    }
+```
+
+## <a id="customrulesexamples"></a>Rule File Examples
+
+For full rule file examples see:
+- [Base Rules](Rules/Base-rules.json)
+- [Example Rules](DocsExamples/Examples-rules.json)
+- [Example Rules with Patches](DocsExamples/Example-patches.json)
+
