@@ -30,6 +30,26 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and determin
 
 Accepts two JSON array parameters, treat them as non-ordered sets, and returns a JSON array representing the intersection of both sets.
 
+## part
+
+The part operator returns a PBIR folder element either in the context of the outer "part" iterator defined in the rule definition or standalone. For example the following part or parts can be returned:
+
+* Report: returns the part with the "report.json" file path
+* Version: returns the part with the "version.json" file path
+* Pages: returns a list of all parts with "*.page.json" file paths
+* AllVisuals: returns a list of all parts with "*.visual.json" file paths
+* Visuals: returns a list of parts with "*.visual.json" file paths in the context of the rule's own "part" iterator.
+* AllBookmarks: returns a list of all parts with "*.bookmark.json" file paths.
+* Bookmarks: returns a list of parts with "*.bookmark.json" file paths in the context of the rule's own "part" iterator.
+
+## path
+
+[documentation in progress]
+
+## query
+
+[documentation in progress]
+
 ## rectoverlap
 
 Accepts a JSON array of rectangle ids, x and y coordinates and width, height and optional margin width. Returns an array of overlapping rectangle ids (inflated by the margin width).
