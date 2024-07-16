@@ -44,7 +44,7 @@ The part operator returns a PBIR folder element either in the context of the out
 
 ## path
 
-[documentation in progress]
+The path operator provides the ability to define a JSONPath to query the context json. PBI Inspector V2 uses the [JsonPath.Net](https://docs.json-everything.net/path/basics/) implementation. For details about JSONPath syntax with examples see https://docs.json-everything.net/path/basics/ and https://www.rfc-editor.org/rfc/rfc9535.html. 
 
 ## query
 
