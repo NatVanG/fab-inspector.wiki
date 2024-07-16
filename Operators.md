@@ -32,9 +32,12 @@ Accepts two JSON array parameters, treat them as non-ordered sets, and returns a
 
 ## part
 
-The part operator returns a PBIR folder element either in the context of the outer "part" iterator defined in the rule definition or standalone. For example the following part or parts can be returned:
+The part operator returns a part corresponding to a [PBIR file path](https://learn.microsoft.com/en-gb/power-bi/developer/projects/projects-report#pbir-folder-and-files) within the report definition folder.
+
+The following part or parts can be returned:
 
 * **Report**: returns the part with the "report.json" file path
+* **ReportExtensions**: returns the part with the "reportExtensions.json" file path
 * **Version**: returns the part with the "version.json" file path
 * **Pages**: returns a list of all parts with "*.page.json" file paths
 * **AllVisuals**: returns a list of all parts with "*.visual.json" file paths
