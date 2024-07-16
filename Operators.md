@@ -18,7 +18,7 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and returns 
 
 ## drillvar
 
-Accepts a json pointer string and parses stringified JSON on the right of a '>' character.
+Accepts a json pointer string and parses stringified JSON on the right of a '>' character. The drillvar operator was needed in V1 of PBI Inspector due to the large amount the escaped json in the report.json file. It is less relevant for PBI Inspector V2 but still useful for querying escaped json such as in the Deneb custom visual definition.
 
 ## equalsets
 
@@ -34,13 +34,13 @@ Accepts two JSON array parameters, treat them as non-ordered sets, and returns a
 
 The part operator returns a PBIR folder element either in the context of the outer "part" iterator defined in the rule definition or standalone. For example the following part or parts can be returned:
 
-* Report: returns the part with the "report.json" file path
-* Version: returns the part with the "version.json" file path
-* Pages: returns a list of all parts with "*.page.json" file paths
-* AllVisuals: returns a list of all parts with "*.visual.json" file paths
-* Visuals: returns a list of parts with "*.visual.json" file paths in the context of the rule's own "part" iterator.
-* AllBookmarks: returns a list of all parts with "*.bookmark.json" file paths.
-* Bookmarks: returns a list of parts with "*.bookmark.json" file paths in the context of the rule's own "part" iterator.
+* **Report**: returns the part with the "report.json" file path
+* **Version**: returns the part with the "version.json" file path
+* **Pages**: returns a list of all parts with "*.page.json" file paths
+* **AllVisuals**: returns a list of all parts with "*.visual.json" file paths
+* **Visuals**: returns a list of parts with "*.visual.json" file paths in the context of the rule's own "part" iterator.
+* **AllBookmarks**: returns a list of all parts with "*.bookmark.json" file paths.
+* **Bookmarks**: returns a list of parts with "*.bookmark.json" file paths in the context of the rule's own "part" iterator.
 
 ## path
 
