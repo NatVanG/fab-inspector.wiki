@@ -4,17 +4,84 @@ For a list of built-in JSONLogic operators see https://jsonlogic.com/operations.
 
 # PBI Inspector operators
 
-PBI Inspector adds additional operators beyond those provided by the JSONLogic library.
+PBI Inspector adds additional operators beyond those provided by the JSONLogic library. Here they are in alphabetical order.
 
 ## count
 
 Counts the number of items in an array.
 
+Example:
+
+```json
+    {
+      "id": "CHECK_FOR_LOCAL_MEASURES",
+      "name": "Check for locally defined measures",
+      "description": "Returns an array of report-level measure definitions",
+      "part": "ReportExtensions",
+      "test": [
+        {
+          "filter": [
+            {
+              "var": "entities"
+            },
+            {
+              ">": [
+                {
+                  "count": [
+                    {
+                      "var": "measures"
+                    }
+                  ]
+                },
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "entities": "/entities"
+        },
+        []
+      ]
+    }
+```
+
 ## diff
 
 ![Venn diagram](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/main/DocsImages/diff.svg)
 
-Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the set difference between the first and the second parameter. 
+Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the set difference between the first and the second parameter.
+
+Example:
+
+```json
+{
+  "id": "REMOVE_UNUSED_CUSTOM_VISUALS",
+  "name": "Remove custom visuals which are not used in the report.",
+  "description": "Returns an array of custom visual names to be removed if any. To disable this rule, mark it as disabled in the base rules file.",
+  "disabled": false,
+  "part": "Report",
+  "test": [
+    {
+      "diff": [
+        {
+          "var": "customvis"
+        },
+        {
+          "map": [
+            { "part": "Visuals" },
+            { "var": "visual.visualType" }
+          ]
+        }
+      ]
+    },
+    {
+      "customvis": "/publicCustomVisuals"
+    },
+    []
+  ]
+}
+```
 
 ## drillvar
 
@@ -91,6 +158,46 @@ See below for an example using the "Visuals" part operator within the rule's tes
 
 The path operator provides the ability to define a JSONPath to query the context json. PBI Inspector V2 uses the [JsonPath.Net](https://docs.json-everything.net/path/basics/) implementation. For details about JSONPath syntax with examples see https://docs.json-everything.net/path/basics/ and https://www.rfc-editor.org/rfc/rfc9535.html. 
 
+Example:
+
+```json
+    {
+      "id": "REDUCE_OBJECTS_WITHIN_VISUALS",
+      "name": "Reduce the number of objects within visuals",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  ">": [
+                    {
+                      "count": [
+                        {
+                          "path": "$..projections[*]"
+                        }
+                      ]
+                    },
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+```
+
 ## query
 
 [documentation in progress]
@@ -102,6 +209,52 @@ Accepts a JSON array of rectangle ids, x and y coordinates and width, height and
 ## strcontains
 
 Accepts a search string and regular expression as parameters. Returns the count of regular expression matches in the search string.
+
+```json
+{
+  "id": "GIVE_VISIBLE_PAGES_MEANINGFUL_NAMES",
+  "name": "Give visible pages meaningful names",
+  "description": "Returns an array of visible page names with a default 'Page x' display name.",
+  "test": [
+    {
+      "map": [
+        {
+          "filter": [
+            {
+              "part": "Pages"
+            },
+            {
+              "and": [
+                {
+                  "strcontains": [
+                    {
+                      "var": "displayName"
+                    },
+                    "^Page [1-9]+$"
+                  ]
+                },
+                {
+                  "!=": [
+                    {
+                      "var": "visibility"
+                    },
+                    "HiddenInViewMode"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "var": "displayName"
+        }
+      ]
+    },
+    {},
+    []
+  ]
+}
+```
 
 ## symdiff
 
