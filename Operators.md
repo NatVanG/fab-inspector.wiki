@@ -34,7 +34,7 @@ Accepts two JSON array parameters, treat them as non-ordered sets, and returns a
 
 The part operator returns a part corresponding to a [PBIR file path](https://learn.microsoft.com/en-gb/power-bi/developer/projects/projects-report#pbir-folder-and-files) within the report definition folder.
 
-The following part or parts can be returned:
+The following part or parts can be returned (note that the part names are case-sensitive):
 
 * **Report**: returns the part with the "report.json" file path
 * **ReportExtensions**: returns the part with the "reportExtensions.json" file path
@@ -44,6 +44,48 @@ The following part or parts can be returned:
 * **Visuals**: returns a list of parts with "*.visual.json" file paths in the context of the rule's own "part" iterator.
 * **AllBookmarks**: returns a list of all parts with "*.bookmark.json" file paths.
 * **Bookmarks**: returns a list of parts with "*.bookmark.json" file paths in the context of the rule's own "part" iterator.
+
+See below for an example using the "Visuals" part operator within the rule's test definition. The part operator in this example returns visual definitions for each page as an array.  
+
+```json
+{
+  "id": "DISABLE_DROP_SHADOWS_ON_VISUALS",
+  "name": "Disable drop shadows on visuals",
+  "description": "Drop shadows are not suitable for everyone, this rule returns an array of visuals with drop shadows enabled.",
+  "part": "Pages",
+  "test": [
+    {
+      "map": [
+        {
+          "filter": [
+            {
+              "part": "Visuals"
+            },
+            {
+              "some": [
+                {
+                  "var": "visual.visualContainerObjects.dropShadow"
+                },
+                {
+                  "==": [
+                    { "var": "properties.show.expr.Literal.Value" },
+                    "true"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "var": "name"
+        }
+      ]
+    },
+    {},
+    []
+  ]
+}
+```
 
 ## path
 
