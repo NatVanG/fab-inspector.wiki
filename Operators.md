@@ -87,6 +87,49 @@ Example:
 
 Accepts a json pointer string and parses stringified JSON on the right of a '>' character. The drillvar operator was needed in V1 of PBI Inspector due to the large amount the escaped json in the report.json file. It is less relevant for PBI Inspector V2 but still useful for querying escaped json such as in the Deneb custom visual definition.
 
+## filesize
+
+PBI Inspector uses JSONLogic to inspect query json report definition files. However the report definition can also include other files such as image files within the StaticResources folder for example. For each non-json file, PBI Inspector creates in-memory json annotation key-value pairs containing the full file path and file name (at positions 0 and 1 respectively). The fileSize custom operator retrieves the file size of non-Json file as shown in this example: 
+
+```json
+{
+      "id": "LIST_STATICRESOURCES_FILESIZE",
+      "name": "List staticresources file sizes.",
+      "description": "list sizes of png files only",
+      "disabled": false,
+      "part": "StaticResources",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Files"
+                },
+                {
+                  "strcontains": [
+                    {
+                      "var": "annotations.1.value"
+                    },
+                    "png"
+                  ]
+                }
+              ]
+            },
+            {
+              "filesize": [
+                {
+                  "var": "annotations.0.value"
+                }
+              ]
+            }
+          ]
+        },
+        []
+      ]
+}
+```
+
 ## equalsets
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and determines if they are equal. 
