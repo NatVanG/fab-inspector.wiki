@@ -89,7 +89,7 @@ Accepts a json pointer string and parses stringified JSON on the right of a '>' 
 
 ## filesize
 
-PBI Inspector uses JSONLogic to inspect query json report definition files. However the report definition can also include other files such as image files within the StaticResources folder for example. For each non-json file, PBI Inspector creates in-memory json annotation key-value pairs containing the full file path and file name (at positions 0 and 1 respectively). The fileSize custom operator retrieves the file size of non-Json file as shown in this example: 
+PBI Inspector uses JSONLogic to inspect query json report definition files. However the report definition can also include other files such as image files within the StaticResources folder for example. For each non-json file, PBI Inspector creates in-memory json annotation key-value pairs containing the full file path and file name (at positions 0 and 1 respectively). The fileSize custom operator returns the file size of non-Json files in bytes as shown in this example: 
 
 ```json
 {
