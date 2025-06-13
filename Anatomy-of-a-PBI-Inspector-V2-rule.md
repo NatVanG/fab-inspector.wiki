@@ -13,12 +13,20 @@ Each rule object has the following properties:
     "id": "A unique identifier of your choice for the rule",
     "name": "A name that is shown in HTML results with wireframe images.",
     "description": "Details to help you and others understand what this rule does",
+    "logType": "Optional. error|warning(default)",
+    "itemType": "[fabricitemtype]. The Fabric item type that the rule applies to as referred to in the item's CI\CD ".platform"" file, e.g. CopyJob, Lakehouse, Report, etc. or specify "*" to define a cross-Fabric items rule or "json" to define a rule that applies to any JSON metadata file.",
     "disabled": true|false(default),
-    "part": "Optional. One of Report|ReportExtensions|Version|Pages|AllPages|Visuals|AllVisuals|Bookmarks|AllBookmarks. If the part specified is an array with multiple items (such as "Pages"), the rule will iteratively apply to each array item."
-    "test": [...],
+    "part": "Optional iterator. A Regex expression to match one or more Fabric item file or folder path. Or, if the itemType is Report, then one of Report|ReportExtensions|Pages|PagesHeader|AllPages|Visuals|AllVisuals|MobileVisuals|AllMobileVisuals|Bookmarks|BookmarksHeader|AllBookmarks. If an array of multiple items is returned (such as when specifying "Pages"), the rule will apply to each item iterativey."
+    "test": [
+    //test logic
+    ,
+    //data variables (optional)
+    ,
+    //expected result
+    ],
     "patch": 
     [
-    //optional patch logic to fix the issue
+    //optional patch logic to fix the issue, currently only applicable to Power BI Reports
     ]
 }
 ```
