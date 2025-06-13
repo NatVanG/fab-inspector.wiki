@@ -239,7 +239,9 @@ Therefore the full rule example including the patch is as follows:
 ## <a id="customrulesexamples"></a>Rule File Examples
 
 For full rule file examples see:
-- [Base Rules](Rules/Base-rules.json)
-- [Example Rules](DocsExamples/Examples-rules.json)
+- [Power BI Reports Base Rules](Rules/Base-rules.json)
+- [Power BI Reports Example Rules](DocsExamples/Examples-rules.json)
+- [CopyJob rules](DocsExamples/Example-CopyJob-Rules.json)
+- [Cross Fabric item rule](DocsExamples/Example-FabricCrossItem-Rules.json)
 - [Example Rules with Patches](DocsExamples/Example-patches.json)
 
