@@ -132,7 +132,50 @@ PBI Inspector uses JSONLogic to inspect query json report definition files. Howe
 
 ## equalsets
 
-Accepts two JSON array parameters, treats them as non-ordered sets, and determines if they are equal. 
+Accepts two JSON array parameters, treats them as non-ordered sets, and determines if they are equal.
+
+## filesize
+
+Accepts one parameter with a file path string. Returns the size of the file on disk. This can be used to check that size of static resources files such as images does not exceed a given threshold.
+
+```json
+{
+  "id": "LIST_STATICRESOURCES_FILESIZE",
+  "name": "List staticresources file sizes.",
+  "description": "list sizes of png files only",
+  "disabled": false,
+  "part": "StaticResources",
+  "test": [
+    {
+      "map": [
+        {
+          "filter": [
+            {
+              "part": "Files"
+            },
+            {
+              "strcontains": [
+                {
+                  "var": "annotations.1.value"
+                },
+                "png"
+              ]
+            }
+          ]
+        },
+        {
+          "filesize": [
+            {
+              "var": "annotations.0.value"
+            }
+          ]
+        }
+      ]
+    },
+    []
+  ]
+},
+```
 
 ## intersection
 
@@ -146,14 +189,22 @@ The part operator returns a part corresponding to a [PBIR file path](https://lea
 
 The following part or parts can be returned (note that the part names are case-sensitive):
 
-* **Report**: returns the part with the "report.json" file path
+* **Report**: returns the part with the ```report.json``` file path
 * **ReportExtensions**: returns the part with the "reportExtensions.json" file path
-* **Version**: returns the part with the "version.json" file path
-* **Pages**: returns a list of all parts with "*.page.json" file paths
-* **AllVisuals**: returns a list of all parts with "*.visual.json" file paths
-* **Visuals**: returns a list of parts with "*.visual.json" file paths in the context of the rule's own "part" iterator.
-* **AllBookmarks**: returns a list of all parts with "*.bookmark.json" file paths.
-* **Bookmarks**: returns a list of parts with "*.bookmark.json" file paths in the context of the rule's own "part" iterator.
+* **Version**: returns the part with the ```version.json``` file path
+* **PagesHeader**: returns the part with the ```pages.json``` file path depending on the parent part context
+* **Pages**: returns a list of all parts with ```*.page.json``` file paths
+* **AllVisuals**: returns a list of all parts with ```*.visual.json``` file paths
+* **Visuals**: returns a list of parts with ```*.visual.json``` file paths in the context of the rule's own "part" iterator.
+* **AllMobileVisuals**: returns a list of all parts with ```*.mobile.json``` file paths regardless of parent context
+* **MobileVisuals**: returns a list of parts with ```*.mobile.json``` file paths in the context of the rule's own "part" iterator.
+* **BookmarksHeader**: returns the part with the ```bookmarks.json``` file path depending on the parent part context
+* **AllBookmarks**: returns a list of all parts with ```*.bookmark.json``` file paths.
+* **Bookmarks**: returns a list of parts with ```*.bookmark.json``` file paths in the context of the rule's own "part" iterator.
+* **Files**: returns a list of parts for each file within the parent part context
+
+### part matching by file name
+If the part operator is used to reference a part that is not included in the list above then it will attempt to match the file by name. For example, returning a theme file part might look like this: ```"part":"CY23SU04.json"```
 
 See below for an example using the "Visuals" part operator within the rule's test definition. The part operator in this example returns visual definitions for each page as an array.  
 
@@ -318,8 +369,3 @@ Accepts a JSON node as parameter and returns the equivalent stringified JSON.
 ![Venn diagram](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/main/DocsImages/union.svg)
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the union of both sets.
-
-
-
-
-
