@@ -6,23 +6,23 @@ For a list of built-in JSONLogic operators see https://jsonlogic.com/operations.
 
 PBI Inspector adds additional operators beyond those provided by the JSONLogic library. Here they are in alphabetical order with associated examples.
 
-* [count](*count)
-* [diff](*diff)
-* [drillvar](*drillvar)
-* [filesize](*filesize)
-* [equalsets](*equalsets)
-* [filesize](*filesize)
-* [filetextsearchcount](*filetextsearchcount)
-* [intersection](*intersection)
-* [part](*part)
-* [partinfo](*partinfo)
-* [path](*path)
-* [query](*query)
-* [rectoverlap](*rectoverlap)
-* [strcontains](*strcontains)
-* [symdiff](*symdiff)
-* [torecord](*torecord)
-* [union](*union)
+* [count](#count)
+* [diff](#diff)
+* [drillvar](#drillvar)
+* [filesize](#filesize)
+* [equalsets](#equalsets)
+* [filesize](#filesize)
+* [filetextsearchcount](#filetextsearchcount)
+* [intersection](#intersection)
+* [part](#part)
+* [partinfo](#partinfo)
+* [path](#path)
+* [query](#query)
+* [rectoverlap](#rectoverlap)
+* [strcontains](#strcontains)
+* [symdiff](#symdiff)
+* [torecord](#torecord)
+* [union](#union)
 
 ## count
 
@@ -111,7 +111,7 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and determin
 
 ## filesize
 
-PBI Inspector natively uses JSONLogic to query Fabric CI/CD items' json file contents,  however the Fabric items' definition can also include other files such as image files within a Report's StaticResources folder for example. The filesize operator accepts either a file path string as parameter or the output of a [partinfo](*partinfo) operator and returns the file size in bytes as shown in this example: 
+PBI Inspector natively uses JSONLogic to query Fabric CI/CD items' json file contents,  however the Fabric items' definition can also include other files such as image files within a Report's StaticResources folder for example. The filesize operator accepts either a file path string as parameter or the output of a [partinfo](#partinfo) operator and returns the file size in bytes as shown in this example: 
 
 ```json
 {
