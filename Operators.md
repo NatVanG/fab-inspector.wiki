@@ -4,7 +4,25 @@ For a list of built-in JSONLogic operators see https://jsonlogic.com/operations.
 
 # PBI Inspector operators
 
-PBI Inspector adds additional operators beyond those provided by the JSONLogic library. Here they are in alphabetical order.
+PBI Inspector adds additional operators beyond those provided by the JSONLogic library. Here they are in alphabetical order with associated examples.
+
+* [count](*count)
+* [diff](*diff)
+* [drillvar](*drillvar)
+* [filesize](*filesize)
+* [equalsets](*equalsets)
+* [filesize](*filesize)
+* [filetextsearchcount](*filetextsearchcount)
+* [intersection](*intersection)
+* [part](*part)
+* [partinfo](*partinfo)
+* [path](*path)
+* [query](*query)
+* [rectoverlap](*rectoverlap)
+* [strcontains](*strcontains)
+* [symdiff](*symdiff)
+* [torecord](*torecord)
+* [union](*union)
 
 ## count
 
@@ -87,94 +105,55 @@ Example:
 
 Accepts a json pointer string and parses stringified JSON on the right of a '>' character. The drillvar operator was needed in V1 of PBI Inspector due to the large amount the escaped json in the report.json file. It is less relevant for PBI Inspector V2 but still useful for querying escaped json such as in the Deneb custom visual definition.
 
-## filesize
-
-PBI Inspector uses JSONLogic to inspect query json report definition files. However the report definition can also include other files such as image files within the StaticResources folder for example. For each non-json file, PBI Inspector creates in-memory json annotation key-value pairs containing the full file path and file name (at positions 0 and 1 respectively). The fileSize custom operator returns the file size of non-Json files in bytes as shown in this example: 
-
-```json
-{
-      "id": "LIST_STATICRESOURCES_FILESIZE",
-      "name": "List staticresources file sizes.",
-      "description": "list sizes of png files only",
-      "disabled": false,
-      "part": "StaticResources",
-      "test": [
-        {
-          "map": [
-            {
-              "filter": [
-                {
-                  "part": "Files"
-                },
-                {
-                  "strcontains": [
-                    {
-                      "var": "annotations.1.value"
-                    },
-                    "png"
-                  ]
-                }
-              ]
-            },
-            {
-              "filesize": [
-                {
-                  "var": "annotations.0.value"
-                }
-              ]
-            }
-          ]
-        },
-        []
-      ]
-}
-```
-
 ## equalsets
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and determines if they are equal.
 
 ## filesize
 
-Accepts one parameter with a file path string. Returns the size of the file on disk. This can be used to check that size of static resources files such as images does not exceed a given threshold.
+PBI Inspector natively uses JSONLogic to query Fabric CI/CD items' json file contents,  however the Fabric items' definition can also include other files such as image files within a Report's StaticResources folder for example. The filesize operator accepts either a file path string as parameter or the output of a [partinfo](*partinfo) operator and returns the file size in bytes as shown in this example: 
 
 ```json
 {
-  "id": "LIST_STATICRESOURCES_FILESIZE",
-  "name": "List staticresources file sizes.",
-  "description": "list sizes of png files only",
-  "disabled": false,
-  "part": "StaticResources",
-  "test": [
-    {
-      "map": [
-        {
-          "filter": [
-            {
-              "part": "Files"
-            },
-            {
-              "strcontains": [
+            "id": "PQ_FILESIZE_CHECK",
+            "name": "Check PowerQuery file size.",
+            "itemtype": "Dataflow",
+            "part": ".pq$",
+            "test": [
                 {
-                  "var": "annotations.1.value"
+                    "filesize": [
+                        {
+                            "partinfo": ""
+                        }
+                    ]
                 },
-                "png"
-              ]
-            }
-          ]
-        },
-        {
-          "filesize": [
-            {
-              "var": "annotations.0.value"
-            }
-          ]
+                0
+            ]
         }
-      ]
-    },
-    []
-  ]
-},
+```
+
+## filetextsearchcount
+
+The filetetextsearchcount operator takes two parameters, the first being either a file path or the output of the "partinfo" command and the second being a regular expression pattern. The output is the number of regular expression matches.
+
+```json
+{
+            "id": "SEARCH_SQLDATABASE_FILES",
+            "name": "SEARCH_SQLDATABASE_FILES",
+            "itemtype": "SQLDatabase",
+            "part": ".sql",
+            "test": [
+                {
+                    "filetextsearchcount": [
+                        {
+                            "partinfo": ""
+                        },
+                        "ErrorLogID"
+                    ]
+                },
+                0
+            ]
+        }
 ```
 
 ## intersection
@@ -185,9 +164,9 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and returns 
 
 ## part
 
-The part operator returns a part corresponding to a [PBIR file path](https://learn.microsoft.com/en-gb/power-bi/developer/projects/projects-report#pbir-folder-and-files) within the report definition folder.
+The part operator returns the file content of a Fabric CI/CD item.
 
-The following part or parts can be returned (note that the part names are case-sensitive):
+Currently it's possible to reference PBIR report parts using the following reserved files names (note that the part names are case-sensitive):
 
 * **Report**: returns the part with the ```report.json``` file path
 * **ReportExtensions**: returns the part with the "reportExtensions.json" file path
@@ -203,10 +182,7 @@ The following part or parts can be returned (note that the part names are case-s
 * **Bookmarks**: returns a list of parts with ```*.bookmark.json``` file paths in the context of the rule's own "part" iterator.
 * **Files**: returns a list of parts for each file within the parent part context
 
-### part matching by file name
-If the part operator is used to reference a part that is not included in the list above then it will attempt to match the file by name. For example, returning a theme file part might look like this: ```"part":"CY23SU04.json"```
-
-See below for an example using the "Visuals" part operator within the rule's test definition. The part operator in this example returns visual definitions for each page as an array.  
+See below for an example using the "Visuals" part operator within the rule's test definition. The part operator in this example returns visual definitions for each page as an array.
 
 ```json
 {
@@ -246,6 +222,54 @@ See below for an example using the "Visuals" part operator within the rule's tes
     []
   ]
 }
+```
+### part matching by file name
+If the part operator is used to return a part that is not included in the list above (such as for other Fabric CI/CD item) then the part operator will attempt to match the file by name by using a Regular Expression pattern. For example, returning a theme file part might look like this: ```"part":"CY23SU04.json"```. Here's another example that returns the contents of CopyJobs json files:
+
+```json
+{
+            "id": "COPYJOB_JSON_PART",
+            "name": "COPYJOB_JSON_PART",
+            "itemtype": "CopyJob",
+            "test": [
+                {
+                    "part": ".json$"
+                },
+                []
+            ]
+        }
+```
+
+If the part operator's parameter is an empty string then it will be set to the current part iteration as defined by the outer part definition at the rule-level, for example:
+
+```json
+{
+            "id": "COPYJOB_JSON_PART",
+            "name": "COPYJOB_JSON_PART",
+            "itemtype": "CopyJob",
+            "part": ".json$",
+            "test": [
+                {
+                    "part": ""
+                },
+                []
+            ]
+        }
+```
+
+## partinfo
+
+The partinfo operator is similar to the part operator except that it returns metadata about the part instead of its content. The following example metadata is returned for each part in JSON format (filesize is returned in bytes):
+
+Folder metadata example:
+```json
+ { "filesystemname": "root", "filesystempath": "C:\\...\\dw1.Warehouse", "partfilesystemtype": "Folder", "filesize": 49335, "filecount": 12 },
+```
+
+File metadata example:
+
+```json
+{ "filesystemname": "Date.sql", "filesystempath": "C:\\...\\dw1.Warehouse\\dbo\\Tables\\Date.sql", "partfilesystemtype": "File", "filesize": 1030, "filecount": 1 }
 ```
 
 ## path
