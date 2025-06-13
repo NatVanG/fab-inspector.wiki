@@ -239,9 +239,9 @@ Therefore the full rule example including the patch is as follows:
 ## <a id="customrulesexamples"></a>Rule File Examples
 
 For full rule file examples see:
-- [Power BI Reports Base Rules](https://github.com/NatVanG/PBI-InspectorV2/Rules/Base-rules.json)
-- [Power BI Reports Example Rules](https://github.com/NatVanG/PBI-InspectorV2/DocsExamples/Examples-rules.json)
-- [CopyJob rules](https://github.com/NatVanG/PBI-InspectorV2/DocsExamples/Example-CopyJob-Rules.json)
-- [Cross Fabric item rule](https://github.com/NatVanG/PBI-InspectorV2/DocsExamples/Example-FabricCrossItem-Rules.json)
-- [Example Rules with Patches](https://github.com/NatVanG/PBI-InspectorV2/DocsExamples/Example-patches.json)
+- [Power BI Reports Base Rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/Rules/Base-rules.json)
+- [Power BI Reports Example Rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Examples-rules.json)
+- [CopyJob rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-CopyJob-Rules.json)
+- [Cross Fabric item rule](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-FabricCrossItem-Rules.json)
+- [Example Rules with Patches](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-patches.json)
 
