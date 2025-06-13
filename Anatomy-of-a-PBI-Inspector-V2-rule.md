@@ -35,7 +35,7 @@ A test is defined as an array with three items as follows:
 ```
 "test": [
   { logic },
-  { data mapping },
+  { optional - data mapping },
   { expected result }
 ]
 ```
