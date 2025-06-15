@@ -28,7 +28,30 @@ PBI Inspector adds additional operators beyond those provided by the JSONLogic l
 
 Counts the number of items in an array.
 
-Example:
+Example #1:
+
+```json
+{
+            "id": "COUNT_EXAMPLE",
+            "name": "COUNT_EXAMPLE",
+            "itemtype": "*",
+            "test": [
+                {
+                    "count": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ]
+                    ]
+                },
+                4
+            ]
+        }
+```
+
+Example #2:
 
 ```json
     {
@@ -70,7 +93,37 @@ Example:
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the set difference between the first and the second parameter.
 
-Example:
+Example #1:
+
+```json
+{
+            "id": "DIFF_EXAMPLE",
+            "name": "DIFF_EXAMPLE",
+            "itemtype": "*",
+            "test": [
+                {
+                    "diff": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ],
+                        [
+                            "d",
+                            "c"
+                        ]
+                    ]
+                },
+                [
+                    "a",
+                    "b"
+                ]
+            ]
+        }
+```
+
+Example #2:
 
 ```json
 {
