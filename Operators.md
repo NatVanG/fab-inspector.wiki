@@ -164,9 +164,7 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and returns 
 
 ## part
 
-The part operator returns the file content of a Fabric CI/CD item.
-
-Currently it's possible to reference PBIR report parts using the following reserved files names (note that the part names are case-sensitive):
+The part operator returns the file content of a Fabric CI/CD item. Currently it's possible to reference PBIR report parts using the following reserved part names (note that the part names are case-sensitive):
 
 * **Report**: returns the part with the ```report.json``` file path
 * **ReportExtensions**: returns the part with the "reportExtensions.json" file path
