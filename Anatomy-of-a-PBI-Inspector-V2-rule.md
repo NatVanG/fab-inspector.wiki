@@ -14,9 +14,9 @@ Each rule object has the following properties:
     "name": "A name that is shown in HTML results with wireframe images.",
     "description": "Details to help you and others understand what this rule does",
     "logType": "Optional. error|warning(default)",
-    "itemType": "[fabricitemtype]. The Fabric item type that the rule applies to as referred to in the item's CI\CD ".platform"" file, e.g. CopyJob, Lakehouse, Report, etc. or specify "*" to define a cross-Fabric items rule or "json" to define a rule that applies to any JSON metadata file.",
+    "itemType": "[fabricitemtype]. The Fabric item type that the rule applies to as referred to in the item's CI\CD .platform file, e.g. CopyJob, Lakehouse, Report, etc. or specify "*" to define a cross-Fabric items rule or "json" to define a rule that applies to any JSON metadata file.",
     "disabled": true|false(default),
-    "part": "Optional iterator. A Regex expression to match one or more Fabric item file or folder path. Or, if the itemType is Report, then one of Report|ReportExtensions|Pages|PagesHeader|AllPages|Visuals|AllVisuals|MobileVisuals|AllMobileVisuals|Bookmarks|BookmarksHeader|AllBookmarks. If an array of multiple items is returned (such as when specifying "Pages"), the rule will apply to each item iterativey."
+    "part": "Optional iterator. A Regex expression to match one or more Fabric item file or folder path. Or, if the itemType is Report, then one of Report|ReportExtensions|Pages|PagesHeader|AllPages|Visuals|AllVisuals|MobileVisuals|AllMobileVisuals|Bookmarks|BookmarksHeader|AllBookmarks. If an array of multiple items is returned (such as when specifying "Pages"), the rule will apply to each item iteratively."
     "test": [
     //test logic
     ,
@@ -140,11 +140,11 @@ Optionally a rule can now also define a *patch* to fix items (e.g. visuals) fail
       ]
 ```
 
-A patch definition has the following structure:
+A patch definition has the following structure and currently only supports report item types:
 
 ```json
 "patch": [
-        "One of Report|Pages|AllPages|Visuals|AllVisuals|Bookmarks|AllBookmarks",
+        "One of Report|ReportExtensions|Pages|PagesHeader|AllPages|Visuals|AllVisuals|MobileVisuals|AllMobileVisuals|Bookmarks|BookmarksHeader|AllBookmarks",
         [patch logic operator array]
       ]
 ```
