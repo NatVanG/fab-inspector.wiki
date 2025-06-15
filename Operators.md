@@ -257,7 +257,7 @@ If the part operator's parameter is an empty string then it will be set to the c
 
 ## partinfo
 
-The partinfo operator is similar to the part operator except that it returns metadata about the part instead of its content. The following example metadata is returned for each part in JSON format (filesize is returned in bytes):
+The partinfo operator is similar to the [part](#part) operator except that it returns metadata about the part instead of its content. The following example metadata is returned for each part in JSON format (filesize is returned in bytes):
 
 Folder metadata example:
 ```json
