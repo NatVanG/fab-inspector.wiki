@@ -162,6 +162,35 @@ Accepts a json pointer string and parses stringified JSON on the right of a '>' 
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and determines if they are equal.
 
+Example:
+
+```json
+{
+            "id": "EQUAL_SETS",
+            "name": "EQUAL_SETS",
+            "itemtype": "*",
+            "test": [
+                {
+                    "equalsets": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ],
+                        [
+                            "d",
+                            "c",
+                            "a",
+                            "b"
+                        ]
+                    ]
+                },
+                true
+            ]
+        }
+```
+
 ## filesize
 
 PBI Inspector natively uses JSONLogic to query Fabric CI/CD items' json file contents,  however the Fabric items' definition can also include other files such as image files within a Report's StaticResources folder for example. The filesize operator accepts either a file path string as parameter or the output of a [partinfo](#partinfo) operator and returns the file size in bytes as shown in this example: 
@@ -214,6 +243,36 @@ The filetetextsearchcount operator takes two parameters, the first being either 
 ![Venn diagram](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/main/DocsImages/intersection.svg)
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the intersection of both sets.
+
+```json
+{
+            "id": "INTERSECTION",
+            "name": "INTERSECTION",
+            "itemtype": "*",
+            "test": [
+                {
+                    "intersection": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ],
+                        [
+                            "d",
+                            "c",
+                            "f",
+                            "e"
+                        ]
+                    ]
+                },
+                [
+                    "c",
+                    "d"
+                ]
+            ]
+        }
+```
 
 ## part
 
