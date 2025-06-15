@@ -316,11 +316,137 @@ Example:
 
 ## query
 
-[documentation in progress]
+Accepts a Json node object and operator to apply to the Json node as a second parameter. The following example queries the "version" attribute of the Report's Version JSON file and tests if it equals to "2.0.0".
+
+```json
+{
+  "id": "CHECK_VERSION",
+  "name": "Check version",
+  "itemtype": "Report",
+  "test": [
+    {
+      "query": [
+        {
+          "part": "Version"
+        },
+        {
+          "var": "version"
+        }
+      ]
+    },
+    "2.0.0"
+  ]
+}
+```
 
 ## rectoverlap
 
-Accepts a JSON array of rectangle ids, x and y coordinates and width, height and optional margin width. Returns an array of overlapping rectangle ids (inflated by the margin width).
+Accepts a JSON array of rectangle ids, x and y coordinates and width, height and optional margin width records. Returns an array of overlapping rectangle ids (inflated by the specified margin width).
+
+```json
+{
+  "id": "CHECK_FOR_VISUALS_OVERLAP",
+  "name": "Check for visuals overlap with a 5px margin",
+  "description": "Returns names of visuals that overlap while inflating visuals rectangle area by 5px left, right, top and bottom. Currently this does not check for overlap with the sides of report page itself. This rule does not currently work with visual groups.",
+  "disabled": false,
+  "part": "Pages",
+  "test": [
+    {
+      "rectoverlap": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    { "!!": [ { "var": "name" } ] },
+                    {
+                      "!": [
+                        {
+                          "in": [
+                            {
+                              "var": "visual.visualType"
+                            },
+                            [
+                              "card",
+                              "slicer",
+                              "actionButton"
+                            ]
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      ">=": [
+                        { "var": "position.x" },
+                        0
+                      ]
+                    },
+                    {
+                      ">=": [
+                        { "var": "position.y" },
+                        0
+                      ]
+                    },
+                    {
+                      ">=": [
+                        { "var": "position.width" },
+                        0
+                      ]
+                    },
+                    {
+                      ">=": [
+                        { "var": "position.height" },
+                        0
+                      ]
+                    },
+                    {
+                      "!": [
+                        {
+                          "var": "isHidden"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "torecord": [
+                "name",
+                {
+                  "var": "name"
+                },
+                "x",
+                {
+                  "var": "position.x"
+                },
+                "y",
+                {
+                  "var": "position.y"
+                },
+                "width",
+                {
+                  "var": "position.width"
+                },
+                "height",
+                {
+                  "var": "position.height"
+                }
+              ]
+            }
+          ]
+        },
+        5
+      ]
+    },
+    []
+  ]
+}
+```
 
 ## strcontains
 
@@ -380,7 +506,38 @@ Accepts two JSON array parameters, treats them as non-ordered sets, and returns 
 
 ## torecord
 
-Accepts an array of key/value pairs as parameter. Return a JSON record.
+Accepts an array of key/value pairs as parameter. Return a JSON record. The following example shows how to compare JSON records such as multiple report setting values.
+
+```json
+    {
+      "id": "LOCAL_REPORT_SETTINGS",
+      "name": "Local report settings",
+      "part": "Report",
+      "test": [
+        {
+          "torecord": [
+            "isPersistentUserStateDisabled",
+            {
+              "var": "/settings/isPersistentUserStateDisabled"
+            },
+            "hideVisualContainerHeader",
+            {
+              "var": "/settings/hideVisualContainerHeader"
+            },
+            "useStylableVisualContainerHeader",
+            {
+              "var": "/settings/useStylableVisualContainerHeader"
+            }
+          ]
+        },
+        {
+          "isPersistentUserStateDisabled": false,
+          "hideVisualContainerHeader": true,
+          "useStylableVisualContainerHeader": true
+        }
+      ]
+    }
+```
 
 ## tostring
 
