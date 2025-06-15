@@ -564,6 +564,25 @@ Accepts a JSON array of rectangle ids, x and y coordinates and width, height and
 
 Accepts a search string and regular expression as parameters. Returns the count of regular expression matches in the search string.
 
+Example #1:
+```json
+{
+            "id": "STRCONTAINS",
+            "name": "STRCONTAINS",
+            "itemtype": "*",
+            "test": [
+                {
+                    "strcontains": [
+                        "The quick brown brown fox",
+                        "brown"
+                    ]
+                },
+                2
+            ]
+        }
+```
+
+Example #2:
 ```json
 {
   "id": "GIVE_VISIBLE_PAGES_MEANINGFUL_NAMES",
@@ -616,6 +635,38 @@ Accepts a search string and regular expression as parameters. Returns the count 
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the symmetric difference of both sets.
 
+```json
+        {
+            "id": "SYMDIFF",
+            "name": "SYMDIFF",
+            "itemtype": "*",
+            "test": [
+                {
+                    "symdiff": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ],
+                        [
+                            "d",
+                            "c",
+                            "f",
+                            "e"
+                        ]
+                    ]
+                },
+                [
+                    "a",
+                    "b",
+                    "f",
+                    "e"
+                ]
+            ]
+        }
+```
+
 ## torecord
 
 Accepts an array of key/value pairs as parameter. Return a JSON record. The following example shows how to compare JSON records such as multiple report setting values.
@@ -655,8 +706,65 @@ Accepts an array of key/value pairs as parameter. Return a JSON record. The foll
 
 Accepts a JSON node as parameter and returns the equivalent stringified JSON.
 
+Example:
+
+```json
+{
+            "id": "TOSTRING",
+            "name": "TOSTRING",
+            "itemtype": "*",
+            "test": [
+                {
+                    "tostring": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ]
+                    ]
+                },
+                "[\"a\",\"b\",\"c\",\"d\"]"
+            ]
+        }
+```
+
 ## union
 
 ![Venn diagram](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/main/DocsImages/union.svg)
 
 Accepts two JSON array parameters, treats them as non-ordered sets, and returns a JSON array representing the union of both sets.
+
+```json
+{
+            "id": "UNION",
+            "name": "UNION",
+            "itemtype": "*",
+            "test": [
+                {
+                    "union": [
+                        [
+                            "a",
+                            "b",
+                            "c",
+                            "d"
+                        ],
+                        [
+                            "d",
+                            "c",
+                            "f",
+                            "e"
+                        ]
+                    ]
+                },
+                [
+                    "a",
+                    "b",
+                    "c",
+                    "d",
+                    "f",
+                    "e"
+                ]
+            ]
+        }
+```
