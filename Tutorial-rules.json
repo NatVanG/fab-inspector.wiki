@@ -1,0 +1,110 @@
+{
+    "rules": [
+        {
+            "id": "SIMPLEST_RULE",
+            "name": "Simplest Rule",
+            "test": [
+                true,
+                true
+            ]
+        },
+        {
+            "id": "SIMPLE_OPERATION",
+            "name": "Simple Operation",
+            "test": [
+                {
+                    "==": [
+                        "a",
+                        "a"
+                    ]
+                },
+                true
+            ]
+        },
+        {
+            "id": "NESTED_OPERATIONS",
+            "name": "Nested operations",
+            "test": [
+                {
+                    "if": [
+                        {
+                            "<": [
+                                1,
+                                2
+                            ]
+                        },
+                        "smaller",
+                        "equalorgreater"
+                    ]
+                },
+                "smaller"
+            ]
+        },
+        {
+            "id": "ROOT_FABRIC_ITEM",
+            "name": "Root Fabric Item",
+            "test": [
+                {
+                    "var": ""
+                },
+                {}
+            ]
+        },
+        {
+            "id": "ITERATIVE_RULE",
+            "name": "Iterative rule",
+            "part": "Pages",
+            "test": [
+                {
+                    "var": "displayName"
+                },
+                "Page 1"
+            ]
+        },
+        {
+            "id": "RETURN_PAGE_NAMES",
+            "name": "Return page names",
+            "test": [
+                {
+                    "map": [
+                        {
+                            "part": "Pages"
+                        },
+                        {
+                            "var": "displayName"
+                        }
+                    ]
+                },
+                [
+                    "Page 1",
+                    "Page 2",
+                    "Page 3"
+                ]
+            ]
+        },
+        {
+            "id": "CHECK_COPYJOB_JOBMODE",
+            "name": "Iterate through each CopyJob definition file and check that the JobMode is Batch.",
+            "itemType": "CopyJob",
+            "part": "copyjob-content.json",
+            "test": [
+                {
+                    "var": "properties.jobMode"
+                },
+                "Batch"
+            ]
+        },
+        {
+            "id": "CHECK_SUBFOLDER_COPYJOB_JOBMODE",
+            "name": "Iterate through each CopyJob definition file in a subfolder and check that the JobMode is Batch.",
+            "itemType": "CopyJob",
+            "part": "folder1:.*:copyjob-content.json",
+            "test": [
+                {
+                    "var": "properties.jobMode"
+                },
+                "Batch"
+            ]
+        }
+    ]
+}
