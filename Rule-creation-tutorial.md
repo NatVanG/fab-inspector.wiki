@@ -1,6 +1,16 @@
 :note: This wiki entry mostly focuses on the logic part of a rule.
 
-The simplest operation I can think of is to test that true is true:
+All rules are defined in a rules array as follows:
+
+```json
+{
+   "rules":
+   [
+   ]
+}
+``` 
+
+The simplest rule example I can think of is to test that true is true:
 
 ```json
 {
@@ -17,7 +27,7 @@ The simplest operation I can think of is to test that true is true:
     ]
 }
 ```
-The next simplest operation I can think of is to check that "a" equals "a". 
+The next simplest rule example I can think of is to check that "a" equals "a". 
 
 ```json
 {
