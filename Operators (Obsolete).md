@@ -1,3 +1,5 @@
+:: warning :: Obsolete operators documentation, see https://github.com/NatVanG/fab-inspector/blob/main/docs/operators-overview.md instead.
+
 # JSONLogic operators
 
 For a list of built-in JSONLogic operators see https://jsonlogic.com/operations.html.

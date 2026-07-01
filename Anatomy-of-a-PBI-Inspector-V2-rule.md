@@ -1,8 +1,6 @@
-:note: This wiki entry describes the structure of a rules file and individual rules. For details on PBI Inspector V2 operators used in the rules' logic part, see the [Operators](Operators.md) wiki entry.
-
 # Structure of a rules file
 
-A PBI Inspector V2 rules file is written in JSON. A rules file starts by defining a "rules" array in which multiple rules can be defined as follows: 
+A Fab Inspector rules file is written in JSON. A rules file starts by defining a "rules" array in which multiple rules can be defined as follows: 
 
 ```json
 {
@@ -36,7 +34,7 @@ Each rule object has the following properties:
 ```
 ## more on the 'part' iterator
 
- As mentioned above the 'part' iterator can specify a regular expression to match on or more file or folder paths. Because PBI Inspector V2 is intended to run on both Windows and Linux, the respective folder separator characters have been substituted for the column character i.e. ':'. This makes for a simpler regular expression that is cross-platform and avoids having to use escape characters for each folder separator. Therefore you can specify:
+ As mentioned above the 'part' iterator can specify a regular expression to match on or more file or folder paths. Because Fab Inspector is intended to run on both Windows and Linux, the respective folder separator characters have been substituted for the column character i.e. ':'. This makes for a simpler regular expression that is cross-platform and avoids having to use escape characters for each folder separator. Therefore you can specify:
 
   ```"part":"folder1:.*:copyjob-content.json"``` 
    
@@ -61,7 +59,7 @@ A test is defined as an array with three items as follows:
 ```
 ## test logic
 
-PBI Inspector V2 uses JsonLogic to allow for the expression of complex logic itself written in JSON format. JSONLogic turns out to be ideally suited to the task of testing a Power BI report's JSON definition files and other Fabric item definitions' JSON files. See https://jsonlogic.com/ for more details. For Fabric file formats other than JSON, custom JSONLogic operators can be used to inspect these files and return a JSON formatted output.
+Fab Inspector uses JsonLogic to allow for the expression of complex logic itself written in JSON format. JSONLogic turns out to be ideally suited to the task of testing a Power BI report's JSON definition files and other Fabric item definitions' JSON files. See https://jsonlogic.com/ for more details. For Fabric file formats other than JSON, custom JSONLogic operators can be used to inspect these files and return a JSON formatted output.
 
 While the test logic can be written to return a simple boolean result (i.e. true or false), it's often more useful in test results to see an array listing the items that failed the test such as the unique names of Power BI visuals; in which case the expected result would be an empty array i.e. [].
 
@@ -140,7 +138,7 @@ For example, the following rule checks that, for each report page, certain chart
     }
  ```
 
-## patch
+## patch (deprecated)
 :exclamation: Currently only Power BI Report parts such as Visuals patches are supported.
 
 Optionally a rule can now also define a *patch* to fix items failing the test.  For example a patch for the test above is as follows. The patch iterates through the failing visual names returned and fixes the "Visuals" part of the report definition by setting the "showAxisTitle" property to "true" for both the category and value axes:
@@ -172,7 +170,7 @@ A patch definition has the following structure and currently only supports repor
       ]
 ```
 
-The patch logic operator array is defined as per the JSON Patch specification at https://tools.ietf.org/html/rfc6902. PBI Inspector uses a .NET implementation of JSON Patch, see https://docs.json-everything.net/patch/basics/.
+The patch logic operator array is defined as per the JSON Patch specification at https://tools.ietf.org/html/rfc6902. Fab Inspector uses a .NET implementation of JSON Patch, see https://docs.json-everything.net/patch/basics/.
 
 Therefore the full rule example including the patch is as follows:
 
@@ -259,12 +257,4 @@ Therefore the full rule example including the patch is as follows:
     }
 ```
 
-## <a id="customrulesexamples"></a>Rule File Examples
-
-For full rule file examples see:
-- [Power BI Reports Base Rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/Rules/Base-rules.json)
-- [Power BI Reports Example Rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Examples-rules.json)
-- [Fabric CopyJob rules](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-CopyJob-Rules.json)
-- [Cross Fabric item rule](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-FabricCrossItem-Rules.json)
-- [Example Rules with Patches](https://raw.githubusercontent.com/NatVanG/PBI-InspectorV2/refs/heads/main/DocsExamples/Example-patches.json)
 
